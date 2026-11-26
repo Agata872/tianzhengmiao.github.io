@@ -94,17 +94,17 @@ li { margin: .25rem 0; }
 .address { margin: 0; color: var(--muted); font: .875rem/1.75 var(--sans); overflow-wrap: anywhere; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 1.5rem; font: .875rem var(--sans); }
 .profile-links a { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; }
+/* Portrait column: the photo with the personal motto (profile.motto) set beneath it at the same width */
+.profile-aside { width: 11rem; }
 .portrait {
-  width: 11rem; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
   background: var(--soft);
 }
+.motto { margin: 1.25rem 0 0; color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.55; text-wrap: balance; }
 
 /* Home: ASCII shark banner (sharks/ascii-sharks.js). The canvas is absolutely positioned so its pixel size never feeds back into the layout. */
 .ocean { position: relative; height: 7.5rem; margin: 0 0 2.5rem; overflow: hidden; background: #000; }
 .ocean canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; font-family: var(--mono); }
-.ocean-motion { position: absolute; right: .5rem; bottom: .5rem; min-height: 2.5rem; padding: .5rem .75rem; border: 1px solid #555; border-radius: 2px; background: #171717; color: #e9e9e9; font: .75rem var(--sans); cursor: pointer; transition: background 160ms var(--ease); }
-.ocean-motion:hover { background: #303030; }
-.ocean-motion:focus-visible { outline-color: #fff; outline-offset: 2px; }
 
 .research-list { list-style: none; margin: 0; padding: 0; }
 .research-list li { margin: 0; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
@@ -259,7 +259,9 @@ figcaption { margin-top: .75rem; color: var(--muted); font-size: 1rem; }
   .profile-text > * { grid-column: 1 / -1; margin: 0; }
   .profile h1 { grid-column: 1; grid-row: 1; font-size: 2.25rem; }
   .name-zh { display: block; margin: .75rem 0 0; font-size: 1rem; }
+  .profile-aside { display: contents; }
   .portrait { grid-column: 2; grid-row: 1; width: 100%; align-self: start; }
+  .motto { grid-column: 1 / -1; margin: .75rem 0 0; }
   .position { margin-top: .75rem; font-size: 1.0625rem; }
   .affiliation { font-size: .8125rem; }
   .profile-intro { margin: .75rem 0 0; font-size: 1.25rem; line-height: 1.5; }
@@ -296,7 +298,7 @@ figcaption { margin-top: .75rem; color: var(--muted); font-size: 1rem; }
   .profile { grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: 3rem; }
   .profile h1 { font-size: 3.25rem; }
   .profile-text { grid-column: 2; grid-row: 1; }
-  .portrait { grid-column: 1; grid-row: 1; width: 100%; }
+  .profile-aside { grid-column: 1; grid-row: 1; width: auto; }
   .stack-svg { max-width: 44rem; margin-left: 0; }
 }
 
@@ -306,7 +308,9 @@ figcaption { margin-top: .75rem; color: var(--muted); font-size: 1rem; }
   .site-header, .skip-link, .bibtex, .net-controls, .net-readout, .ocean, .profile-links { display: none; }
   .profile { grid-template-columns: 1fr 7rem; gap: 1.5rem; }
   .profile-text { display: block; grid-column: 1; }
+  .profile-aside { display: contents; }
   .portrait { grid-column: 2; grid-row: 1; width: 7rem; }
+  .motto { grid-column: 1; margin: 0; font-size: 10pt; }
   .profile h1, h1 { font-size: 24pt; }
   .profile-intro { font-size: 13pt; }
   .block, .year-group { display: block; margin-top: 1.5rem; padding-top: 1rem; }

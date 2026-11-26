@@ -196,7 +196,8 @@ def home():
     perspective = ''.join(f'<p>{e(text)}</p>' for text in p['perspective'])
     interests = ''.join(f'<li>{e(item)}</li>' for item in p['interests'])
     research = ''.join(f'<li><h3>{link(x["slug"], e(x["title"]))}</h3><p>{e(x["summary"])}</p></li>' for x in DATA['projects'])
-    return f'''<div class="ocean"><canvas aria-hidden="true" data-ascii-sharks="{e(','.join(SHARKS['kinds']))}" data-shark-size="{SHARKS['size']}"></canvas><button class="ocean-motion" type="button" data-ocean-toggle hidden>Play animation</button></div>
+    motto = f'<p class="motto">{e(p["motto"])}</p>' if p.get('motto') else ''
+    return f'''<div class="ocean"><canvas aria-hidden="true" data-ascii-sharks="{e(','.join(SHARKS['kinds']))}" data-shark-size="{SHARKS['size']}"></canvas></div>
     <section class="profile" aria-labelledby="profile-name">
       <div class="profile-text"><h1 id="profile-name">{e(p['name'])} <span class="name-zh" lang="zh-CN">{e(p['name_zh'])}</span></h1>
       <p class="position">{e(p['position'])}</p>
@@ -205,7 +206,7 @@ def home():
       <div class="profile-links"><a href="#research">Explore research <span aria-hidden="true">↓</span></a><a href="publication.html">Publications <span aria-hidden="true">→</span></a></div>
       <p class="secondment">{rich(p['secondment'])}</p>
       <p class="address">{e(p['address'])}<br><a href="mailto:{email}">{email}</a></p></div>
-      <img class="portrait" src="{e(p['portrait'])}" alt="Portrait of {e(p['name'])}" width="1280" height="1706" fetchpriority="high">
+      <div class="profile-aside"><img class="portrait" src="{e(p['portrait'])}" alt="Portrait of {e(p['name'])}" width="1280" height="1706" fetchpriority="high">{motto}</div>
     </section>
     <section class="block" id="about"><h2>About</h2>{about}</section>
     <section class="block" id="perspective"><h2>Research perspective</h2>{perspective}</section>
