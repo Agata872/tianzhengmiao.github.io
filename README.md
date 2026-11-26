@@ -34,7 +34,7 @@ python tools/check_site.py
 | 论文、作者、链接和 BibTeX | `publications` |
 | 工作经历（首页 Experience） | `experience` |
 | 教育经历 | `education` |
-| 奖项 | `awards` |
+| 奖项（首页 Awards 一节；旧地址 `awards.html` 保留同样内容，站内不再链接） | `awards` |
 | 审稿和委员会经历 | `services` |
 | GNN 研究页：摘要、关键结果、图示 | `gnn` |
 
